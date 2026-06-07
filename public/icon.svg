@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Liora Studio">
+  <defs>
+    <linearGradient id="bg" x1="28" y1="18" x2="228" y2="238" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2b2824"/>
+      <stop offset=".55" stop-color="#171615"/>
+      <stop offset="1" stop-color="#d9917c"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="78" y1="70" x2="178" y2="183" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff6e8"/>
+      <stop offset="1" stop-color="#e6aa93"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <path d="M128 56c28 0 52 20 52 48 0 42-52 86-52 86s-52-44-52-86c0-28 24-48 52-48Z" fill="url(#mark)"/>
+  <path d="M110 104c8-14 22-14 28 0 6-10 18-11 27-3" fill="none" stroke="#2b2824" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="183" cy="72" r="11" fill="#f1c87a"/>
+</svg>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#171625" />
+    <title>Liora Archive</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="app" class="app">
+      <section class="phone" aria-label="Liora Archive 手机应用">
+        <div id="screen" class="screen"></div>
+        <nav id="appNav" class="app-nav" aria-label="主导航"></nav>
+      </section>
+    </main>
+
+    <dialog id="characterDialog" class="dialog">
+      <form id="characterForm" method="dialog" class="dialog-card">
+        <header class="dialog-header">
+          <div>
+            <p>角色卡</p>
+            <h2 id="characterDialogTitle">编辑角色卡</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog="characterDialog" aria-label="关闭">×</button>
+        </header>
+
+        <div id="characterEditorBody" class="character-editor-body"></div>
+
+        <footer class="dialog-footer">
+          <button class="plain-mini" type="button" data-close-dialog="characterDialog">取消</button>
+          <button class="solid-mini" type="submit">保存角色卡</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="groupDialog" class="dialog">
+      <form id="groupForm" method="dialog" class="dialog-card">
+        <header class="dialog-header">
+          <div>
+            <p>群聊</p>
+            <h2 id="groupDialogTitle">新建群聊</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog="groupDialog" aria-label="关闭">×</button>
+        </header>
+
+        <div class="dialog-grid">
+          <label class="full">
+            <span>群聊名称</span>
+            <input id="groupName" maxlength="32" required />
+          </label>
+          <label class="full">
+            <span>群主题 / 联动规则</span>
+            <textarea id="groupTopic" rows="3" placeholder="例如：大家围绕我的日常互相补充、吐槽和安慰"></textarea>
+          </label>
+        </div>
+
+        <section class="member-picker">
+          <p class="section-label">选择成员，至少 2 个</p>
+          <div id="groupMemberList" class="member-list"></div>
+        </section>
+
+        <footer class="dialog-footer">
+          <button class="plain-mini" type="button" data-close-dialog="groupDialog">取消</button>
+          <button class="solid-mini" type="submit">保存群聊</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="threadDialog" class="dialog">
+      <form id="threadForm" method="dialog" class="dialog-card">
+        <header class="dialog-header">
+          <div>
+            <p>对话</p>
+            <h2 id="threadDialogTitle">对话设置</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog="threadDialog" aria-label="关闭">×</button>
+        </header>
+
+        <div id="threadSettingsBody" class="thread-settings-body"></div>
+
+        <footer class="dialog-footer">
+          <button class="plain-mini" type="button" data-close-dialog="threadDialog">关闭</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="importDialog" class="dialog">
+      <form id="importForm" method="dialog" class="dialog-card compact">
+        <header class="dialog-header">
+          <div>
+            <p>存档</p>
+            <h2>导入存档</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog="importDialog" aria-label="关闭">×</button>
+        </header>
+        <label>
+          <span>粘贴导出的 JSON</span>
+          <textarea id="importText" rows="10" placeholder="{ ... }"></textarea>
+        </label>
+        <footer class="dialog-footer">
+          <button class="plain-mini" type="button" data-close-dialog="importDialog">取消</button>
+          <button class="solid-mini" type="submit">导入</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="textEditorDialog" class="dialog text-editor-dialog">
+      <form id="textEditorForm" class="dialog-card text-editor-card">
+        <header class="dialog-header">
+          <div>
+            <p>编辑</p>
+            <h2 id="textEditorTitle">全屏编辑</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog="textEditorDialog" aria-label="关闭">×</button>
+        </header>
+        <div class="text-editor-body">
+          <p id="textEditorHint">内容会在保存后写回原输入框。</p>
+          <textarea id="textEditorInput" rows="18" aria-label="全屏文本编辑"></textarea>
+          <div class="text-editor-meta">
+            <span id="textEditorCount">0 字</span>
+            <span>Ctrl / Cmd + Enter 保存</span>
+          </div>
+        </div>
+        <footer class="dialog-footer">
+          <button class="plain-mini" type="button" data-close-dialog="textEditorDialog">取消</button>
+          <button class="solid-mini" type="submit">保存</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="imagePreviewDialog" class="dialog image-preview-dialog">
+      <form method="dialog" class="dialog-card image-preview-card">
+        <header class="dialog-header">
+          <div>
+            <p>图片</p>
+            <h2>图片预览</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog="imagePreviewDialog" aria-label="关闭">×</button>
+        </header>
+        <div id="imagePreviewBody" class="image-preview-body"></div>
+      </form>
+    </dialog>
+
+    <input id="avatarInput" type="file" accept="image/*" hidden />
+    <input id="backgroundInput" type="file" accept="image/*" hidden />
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
